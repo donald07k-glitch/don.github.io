@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LONER LAB | Ethical Hacking Testing Ground</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#00ff41;font-family:'Courier New',monospace}
+header{background:#000;border-bottom:2px solid #00ff41;padding:20px;text-align:center;position:sticky;top:0}
+header h1{font-size:28px;letter-spacing:2px}
+header p{color:#888;font-size:13px;margin-top:5px}
+nav{margin-top:15px}
+nav button{background:transparent;border:1px solid #00ff41;color:#00ff41;padding:8px 16px;margin:3px;cursor:pointer;font-family:inherit;font-weight:bold}
+nav button:hover,nav button.active{background:#00ff41;color:#000}
+.container{max-width:800px;margin:0 auto;padding:30px 20px}
+.page{display:none}
+.page.active{display:block}
+.card{border:1px solid #00ff41;padding:20px;margin:15px 0;background:#111}
+.card h3{margin-bottom:10px}
+.card p{color:#ccc;line-height:1.6}
+input,textarea{width:100%;background:#000;border:1px solid #00ff41;color:#00ff41;padding:12px;margin:8px 0;font-family:inherit}
+.btn{background:#00ff41;color:#000;border:none;padding:12px 20px;font-weight:bold;cursor:pointer;width:100%}
+.terminal{background:#000;border:1px solid #333;padding:15px;margin:15px 0;color:#00ff41;font-size:14px;line-height:1.6}
+footer{text-align:center;padding:20px;color:#555;border-top:1px solid #222;margin-top:40px;font-size:12px}
+.flag{color:#ffcc00}
+</style>
+</head>
+<body>
+
+<header>
+<h1>> LONER LAB_</h1>
+<p>ETHICAL HACKING TESTING GROUND - LEARN | PRACTICE | BUILD</p>
+<nav>
+<button class="active" onclick="show('home',this)">HOME</button>
+<button onclick="show('about',this)">ABOUT</button>
+<button onclick="show('challenges',this)">CHALLENGES</button>
+<button onclick="show('tools',this)">TOOLS</button>
+<button onclick="show('contact',this)">CONTACT</button>
+</nav>
+</header>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home" class="page active">
+<h2>Welcome, Hacker.</h2><br>
+<p style="color:#ccc;line-height:1.7">This site is your personal testing ground. Learn ethical hacking, practice safely, and document your journey. We only hack systems we own.</p>
+<div class="terminal">
+> whoami<br>
+> loner<br>
+> status: LEARNING MODE ON<br>
+> mission: Become an Ethical Hacker
+</div>
+<div class="card"><h3>🎯 What You Will Learn Here</h3><p>1. How websites work<br>2. How hackers find weaknesses<br>3. How to protect your own sites<br>4. How to think like a penetration tester</p></div>
+<div class="card"><h3>⚠️ Rules</h3><p>1. NEVER hack a site you don't own<br>2. Always practice in your own lab<br>3. Use your skills to protect, not harm</p></div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+<h2>About This Lab</h2><br>
+<p style="color:#ccc;line-height:1.7">Loner Lab was built to learn cybersecurity the right way. No illegal stuff. Just hands-on practice, challenges, and notes.</p><br>
+<div class="card"><h3>My Journey</h3><p>I started with zero knowledge. Now I'm learning HTML, networking, Linux, and penetration testing step by step.</p></div>
+<div class="card"><h3>What Is Ethical Hacking?</h3><p>Ethical hackers are hired to find weaknesses BEFORE criminals do. Companies pay them to break their own systems — legally.</p></div>
+</div>
+
+<!-- CHALLENGES -->
+<div id="challenges" class="page">
+<h2>Challenges - Try To Solve</h2><br>
+<div class="card"><h3>Challenge 1: Inspect Me</h3><p>There is a hidden flag somewhere in this page. Hint: Right-click > Inspect > View Page Source.</p><p class="flag">Hint: Search for "FLAG"</p><!-- FLAG{welcome_to_loner_lab} --><button class="btn" onclick="alert('Hint: Press Ctrl+U to view source code and search for FLAG')">Get Hint</button></div>
+<div class="card"><h3>Challenge 2: The Fake Login</h3><p>Try to login below. What happens if you type <b>admin</b> as username?</p><input id="user" placeholder="Username"><input id="pass" type="password" placeholder="Password"><button class="btn" onclick="checkLogin()">Try Login</button><p id="loginMsg" style="margin-top:10px"></p></div>
+<div class="card"><h3>Challenge 3: Guess The Code</h3><p>I am thinking of a 4-digit code. Hint: It's 1234. Can you brute-force it in your head?</p><input id="code" placeholder="Enter 4-digit code"><button class="btn" onclick="checkCode()">Check Code</button><p id="codeMsg" style="margin-top:10px"></p></div>
+</div>
+
+<!-- TOOLS -->
+<div id="tools" class="page">
+<h2>Tools To Learn</h2><br>
+<div class="card"><h3>Beginner Stack</h3><p>✅ HTML / CSS / JS - You are learning now<br>✅ Linux + Terminal<br>✅ Networking - IP, DNS, HTTP<br>✅ Python - For automation<br>✅ Kali Linux - In VirtualBox (on your PC only)</p></div>
+<div class="card"><h3>Free Legal Practice Sites</h3><p>• TryHackMe.com<br>• HackTheBox.com<br>• OverTheWire.org<br>• PortSwigger Web Security Academy</p></div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+<h2>Contact</h2><br>
+<p style="color:#ccc">Have a question, idea, or challenge to share?</p><br>
+<input id="name" placeholder="Your Name">
+<textarea rows="4" placeholder="Your Message..."></textarea>
+<button class="btn" onclick="alert('Message saved in your lab! In a real site this would send to a server. For now, take a screenshot.')">Send Message</button>
+<br><br>
+<div class="card"><h3>Find Me</h3><p>GitHub: github.com/yourusername<br>WhatsApp: Add your link here later</p></div>
+</div>
+
+</div>
+
+<footer>© 2026 LONER LAB | Built for learning ethical hacking only | Practice on your own systems</footer>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+function checkLogin(){
+  let u=document.getElementById('user').value;
+  if(u.toLowerCase()=='admin'){document.getElementById('loginMsg').innerHTML='⚠️ Found it! Never trust user input. This is how hackers test logins on THEIR OWN sites.'}
+  else{document.getElementById('loginMsg').innerHTML='Try admin as username...'}
+}
+function checkCode(){
+  let c=document.getElementById('code').value;
+  if(c=='1234'){document.getElementById('codeMsg').innerHTML='🎉 FLAG{you_cracked_it} - You did brute-force!'}
+  else{document.getElementById('codeMsg').innerHTML='Wrong code. Keep trying...'}
+}
+</script>
+</body>
+</html>
